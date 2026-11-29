@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse de peau offerte à Montélimar · Centre Amatera</title>
+<meta name="description" content="Analyse de peau par IA offerte au Centre Amatera, à Montélimar. 20 minutes, sans engagement. Repartez avec un plan de soins clair.">
+<meta property="og:title" content="Votre peau change. Sachez exactement ce dont elle a besoin.">
+<meta property="og:description" content="Analyse de peau par IA offerte, à Montélimar. 20 minutes, sans engagement.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F1F4F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gilda+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#14302E;
+  --brume:#F1F4F2;
+  --blanc:#FFFFFF;
+  --lavande:#6F52A5;
+  --lavande-fonce:#5A408C;
+  --blush:#F3DDD6;
+  --gris:#4A5F5C;
+  --trait:#D5DFDB;
+  --erreur:#A3302B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--brume);color:var(--encre);
+  font-family:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.55;
+}
+.page{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column}
+.rings{position:absolute;top:-200px;right:-240px;width:840px;height:840px;pointer-events:none}
+
+.brand{
+  position:relative;width:100%;max-width:1120px;margin:0 auto;padding:28px 24px 0;
+  font-family:'Gilda Display',Georgia,serif;font-size:1.5rem;letter-spacing:.02em;
+}
+.brand small{
+  font-family:'Figtree',system-ui,sans-serif;font-size:.875rem;color:var(--gris);
+  letter-spacing:0;margin-left:10px;
+}
+
+.hero{
+  position:relative;width:100%;max-width:1120px;margin:0 auto;
+  padding:40px 24px 72px;
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:start;
+}
+h1{
+  font-family:'Gilda Display',Georgia,serif;font-weight:400;
+  font-size:clamp(2.15rem,5.2vw,3.7rem);line-height:1.08;letter-spacing:-.01em;margin:0 0 20px;
+}
+h1 span{display:block}
+.sous-titre{font-size:1.1875rem;color:var(--gris);max-width:34rem;margin:0 0 32px}
+
+.benefices{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:16px;max-width:34rem}
+.benefices li{position:relative;padding-left:36px}
+.benefices li::before{
+  content:"";position:absolute;left:0;top:.3em;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--lavande);
+  background:radial-gradient(circle,var(--lavande) 0 4px,transparent 5px);
+}
+
+.preuves{display:none;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:34rem}
+.preuves.visible{display:flex}
+.preuves p{margin:0;padding:8px 14px;border-radius:999px;background:var(--blush);font-size:.9375rem;font-weight:500}
+
+.carte{
+  background:var(--blanc);border:1px solid var(--trait);border-radius:20px;padding:32px 28px;
+  box-shadow:0 18px 40px -24px rgba(20,48,46,.35);
+  position:sticky;top:24px;
+}
+.carte h2{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:1.625rem;margin:0 0 4px}
+.carte .aide{margin:0 0 24px;color:var(--gris);font-size:.9375rem}
+
+.champ{margin-bottom:18px}
+label{display:block;font-weight:600;font-size:.9375rem;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email]{
+  width:100%;height:52px;padding:0 16px;font:inherit;font-size:1rem;color:var(--encre);
+  background:var(--blanc);border:1.5px solid #AEBDB9;border-radius:12px;
+}
+input[aria-invalid=true]{border-color:var(--erreur)}
+.erreur{color:var(--erreur);font-size:.875rem;margin:6px 0 0;min-height:0}
+.erreur:empty{display:none}
+
+.consent{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;margin:4px 0 20px}
+.consent input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lavande)}
+.consent label{font-weight:400;font-size:.875rem;line-height:1.5;margin:0;color:var(--gris)}
+.consent a{color:var(--encre)}
+
+.bouton{
+  width:100%;min-height:56px;padding:14px 20px;border:0;border-radius:14px;cursor:pointer;
+  background:var(--lavande);color:var(--blanc);font:inherit;font-size:1.0625rem;font-weight:600;
+  transition:background-color .15s ease;
+}
+.bouton:hover{background:var(--lavande-fonce)}
+.bouton[disabled]{opacity:.7;cursor:progress}
+.reassure{margin:12px 0 0;text-align:center;font-size:.875rem;color:var(--gris)}
+.erreur-globale{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#F8E4E2;color:var(--erreur);font-size:.9375rem}
+.erreur-globale:empty{display:none}
+
+.piege{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+:focus-visible{outline:3px solid var(--lavande);outline-offset:2px}
+
+footer{
+  position:relative;margin-top:auto;width:100%;max-width:1120px;margin-left:auto;margin-right:auto;
+  padding:0 24px 32px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.875rem;color:var(--gris);
+}
+footer a{color:var(--gris)}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:28px 20px 48px}
+  .brand{padding:22px 20px 0}
+  footer{padding:0 20px 28px}
+  .carte{position:static;padding:26px 20px}
+  .rings{top:-260px;right:-380px;opacity:.7}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <svg class="rings" viewBox="0 0 840 840" fill="none" aria-hidden="true" focusable="false">
+    <g stroke="#6F52A5" stroke-opacity=".2" stroke-width="1.2">
+      <circle cx="420" cy="420" r="110"/>
+      <circle cx="420" cy="420" r="190"/>
+      <circle cx="420" cy="420" r="270"/>
+      <circle cx="420" cy="420" r="350"/>
+      <circle cx="420" cy="420" r="410" stroke-dasharray="2 8"/>
+    </g>
+  </svg>
+
+  <div class="brand">Amatera<small>Centre de soins à Montélimar</small></div>
+
+  <main class="hero">
+    <section aria-labelledby="titre">
+      <h1 id="titre">Votre peau change. <span>Sachez exactement ce dont elle a besoin.</span></h1>
+      <p class="sous-titre">Analyse de peau par IA offerte, à Montélimar. 20 minutes, sans engagement.</p>
+
+      <ul class="benefices">
+        <li>Une mesure précise de votre peau : hydratation, texture, taches, pores.</li>
+        <li>Un plan de soins clair, avec ou sans hydro-infusion.</li>
+        <li>Un avis honnête, donné par une soignante et non par une vendeuse.</li>
+      </ul>
+
+      <div class="preuves" id="preuves"></div>
+    </section>
+
+    <section class="carte" aria-labelledby="form-titre">
+      <h2 id="form-titre">Vos coordonnées</h2>
+      <p class="aide">Trois champs, 20 secondes.</p>
+
+      <form id="form" novalidate>
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="80" required aria-describedby="err-prenom">
+          <p class="erreur" id="err-prenom" aria-live="polite"></p>
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Téléphone mobile</label>
+          <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" required aria-describedby="err-telephone">
+          <p class="erreur" id="err-telephone" aria-live="polite"></p>
+        </div>
+
+        <div class="champ">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="err-email">
+          <p class="erreur" id="err-email" aria-live="polite"></p>
+        </div>
+
+        <div class="piege" aria-hidden="true">
+          <label for="site">Ne pas remplir</label>
+          <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent">
+          <input id="consent" name="consent" type="checkbox" aria-describedby="err-consent">
+          <label for="consent">J'accepte d'être contactée par SMS et par email par le Centre Amatera au sujet de mon analyse de peau. Mes données ne servent qu'à cela. <a href="/confidentialite.html">Politique de confidentialité</a></label>
+        </div>
+        <p class="erreur" id="err-consent" aria-live="polite" style="margin:-12px 0 16px"></p>
+
+        <button class="bouton" id="envoyer" type="submit">Je réserve mon analyse de peau offerte</button>
+        <p class="reassure">Gratuit, 20 minutes, sans engagement.</p>
+        <p class="erreur-globale" id="err-global" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>Centre Amatera, Montélimar (26)</span>
+    <a href="/confidentialite.html">Politique de confidentialité</a>
+    <a href="/mentions-legales.html">Mentions légales</a>
+  </footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.AMATERA_CONFIG || {};
+
+  /* Preuves : affichées seulement si renseignées dans config.js */
+  (function preuves() {
+    var box = document.getElementById('preuves');
+    var items = [];
+    if (C.AVIS_NOTE && C.AVIS_NOMBRE) {
+      items.push(C.AVIS_NOTE + ' sur 5, d\u2019apr\u00e8s ' + C.AVIS_NOMBRE + ' avis clients');
+    }
+    (C.CERTIFICATIONS || []).forEach(function (c) { if (c) items.push(c); });
+    if (!items.length) return;
+    items.forEach(function (t) {
+      var p = document.createElement('p');
+      p.textContent = t;
+      box.appendChild(p);
+    });
+    box.classList.add('visible');
+  })();
+
+  var form = document.getElementById('form');
+  var bouton = document.getElementById('envoyer');
+  var errGlobal = document.getElementById('err-global');
+  var LIBELLE = bouton.textContent;
+
+  function erreur(id, message) {
+    var champ = document.getElementById(id);
+    var zone = document.getElementById('err-' + id);
+    zone.textContent = message || '';
+    if (champ) champ.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function normaliserTel(brut) {
+    var t = String(brut).replace(/[\s.\-()]/g, '');
+    var m = t.match(/^(?:\+33|0033|0)([67]\d{8})$/);
+    return m ? '+33' + m[1] : null;
+  }
+
+  function valider() {
+    var ok = true;
+    var prenom = form.prenom.value.trim();
+    var tel = normaliserTel(form.telephone.value);
+    var email = form.email.value.trim();
+
+    erreur('prenom', prenom ? '' : 'Indiquez votre prénom.');
+    erreur('telephone', tel ? '' : 'Indiquez un numéro mobile français (06 ou 07).');
+    erreur('email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Indiquez une adresse email valide.');
+    erreur('consent', form.consent.checked ? '' : 'Cochez la case pour continuer.');
+
+    if (!prenom || !tel || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !form.consent.checked) ok = false;
+    return ok ? { prenom: prenom, telephone: tel, email: email } : null;
+  }
+
+  function params() {
+    var p = new URLSearchParams(window.location.search);
+    return {
+      source: p.get('utm_source') || 'direct',
+      utm_medium: p.get('utm_medium') || null,
+      utm_campaign: p.get('utm_campaign') || null,
+      utm_content: p.get('utm_content') || null
+    };
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errGlobal.textContent = '';
+
+    var data = valider();
+    if (!data) {
+      var premier = form.querySelector('[aria-invalid="true"]');
+      if (premier) premier.focus();
+      return;
+    }
+
+    /* Piège anti-robots : on fait semblant que c'est passé */
+    if (form.site.value) { window.location.href = C.NEXT_PAGE || '/video.html'; return; }
+
+    bouton.disabled = true;
+    bouton.textContent = 'Envoi en cours…';
+
+    try {
+      if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) {
+        throw new Error('config.js : SUPABASE_URL et SUPABASE_ANON_KEY sont vides.');
+      }
+      var payload = Object.assign({
+        prenom: data.prenom,
+        telephone: data.telephone,
+        email: data.email,
+        consentement: true
+      }, params());
+
+      if (/^sb_secret_|service_role/.test(C.SUPABASE_ANON_KEY)) {
+        throw new Error('config.js contient une clé secrète. Utilisez la clé publique (sb_publishable_...).');
+      }
+      var headers = {
+        'Content-Type': 'application/json',
+        'apikey': C.SUPABASE_ANON_KEY,
+        'Prefer': 'return=minimal'
+      };
+      /* Ancienne clé "anon" (JWT) : aussi envoyée en Authorization. Nouvelle clé sb_publishable_ : apikey seul. */
+      if (/^eyJ/.test(C.SUPABASE_ANON_KEY)) headers['Authorization'] = 'Bearer ' + C.SUPABASE_ANON_KEY;
+
+      var res = await fetch(C.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/leads', {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Supabase a répondu ' + res.status);
+
+      try { sessionStorage.setItem('amatera_prenom', data.prenom); } catch (_) {}
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+      window.location.href = C.NEXT_PAGE || '/video.html';
+    } catch (err) {
+      console.error(err);
+      errGlobal.textContent = 'L\u2019envoi n\u2019a pas abouti. V\u00e9rifiez votre connexion et r\u00e9essayez.';
+      bouton.disabled = false;
+      bouton.textContent = LIBELLE;
+    }
+  });
+})();
+</script>
+</body>
+</html>
